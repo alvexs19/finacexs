@@ -33,7 +33,7 @@ O banco SQLite é criado automaticamente fora do repositório, nestes locais:
 ## Recursos
 
 - Entradas fixas, variáveis ou bônus; despesas fixas ou variáveis com categoria; investimentos como aporte ou rendimento manual.
-- Resumo mensal detalhado (renda fixa, despesas fixas/variáveis, variável + bônus, aportes, rendimentos e relação acumulada entre rendimentos e aportes); saldo como entradas + rendimentos − despesas, sem descontar aportes.
+- Resumo mensal detalhado (renda fixa, despesas fixas/variáveis, variável + bônus, aportes, rendimentos e relação acumulada entre rendimentos e aportes); saldo disponível como entradas + rendimentos − despesas − aportes.
 - Distribuição por categoria, origem das entradas ou movimento dos investimentos.
 - Comparativo dos seis meses até o mês selecionado para entradas, despesas e aportes. Rendimentos ficam fora da série de aportes.
 - Inclusão, edição, exclusão, busca, filtros por mês/tipo/classificação e exportação CSV.

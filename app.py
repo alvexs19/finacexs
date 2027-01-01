@@ -366,7 +366,10 @@ def dashboard(db_path, month):
             else:
                 totals_cents["rendimentos"] += amount
                 investment_movements["rendimento"] = investment_movements.get("rendimento", 0) + amount
-        totals_cents["saldo"] = totals_cents["entradas"] + totals_cents["rendimentos"] - totals_cents["despesas"]
+        totals_cents["saldo"] = (
+            totals_cents["entradas"] + totals_cents["rendimentos"]
+            - totals_cents["despesas"] - totals_cents["aportes"]
+        )
         totals = {key: value / 100 for key, value in totals_cents.items()}
         all_time = connection.execute(
             """SELECT type, movement, SUM(amount_cents) AS total FROM transactions

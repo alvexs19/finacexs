@@ -92,7 +92,7 @@ class FinanceApiTests(unittest.TestCase):
                   "amount": 10, "movement": "rendimento"})
         result = app.dashboard(self.db_path, "2026-03")
         self.assertEqual(result["totals"], {
-            "entradas": 1100, "despesas": 200, "aportes": 50, "rendimentos": 10, "saldo": 910,
+            "entradas": 1100, "despesas": 200, "aportes": 50, "rendimentos": 10, "saldo": 860,
         })
         self.assertEqual(result["details"]["fixed_income"], 1000)
         self.assertEqual(result["details"]["bonus_income"], 100)
