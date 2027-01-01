@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111019">
+  <title>meu financeiro · FinanceXS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="meu financeiro, início">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>meu<span class="brand-light">financeiro</span></span>
+      </a>
+      <div class="sidebar-note">
+        <span class="eyebrow">SEU DINHEIRO, COM CLAREZA</span>
+        <p>Um passo de cada vez.<br>Você está no controle.</p>
+      </div>
+      <div class="privacy-note">
+        <span class="privacy-icon" aria-hidden="true">◉</span>
+        <div><strong>Seus dados são seus</strong><small>Salvos apenas neste computador.</small></div>
+      </div>
+      <div class="sidebar-footer">FINANÇAS PESSOAIS · LOCAL</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">PAINEL FINANCEIRO</p><h1>Visão geral</h1></div>
+        <div class="top-actions">
+          <label class="month-picker"><span class="sr-only">Mês de referência</span><input id="month-picker" type="month"></label>
+          <button class="button button-primary" id="new-transaction" type="button"><span aria-hidden="true">＋</span> Nova transação</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Resumo do mês">
+        <article class="summary-card income-card"><div class="card-heading"><span class="card-icon">↗</span><span>Renda fixa</span></div><strong id="fixed-income" class="money">—</strong><small>Entradas fixas, sem bônus</small></article>
+        <article class="summary-card total-income-card"><div class="card-heading"><span class="card-icon">＋</span><span>Entradas totais</span></div><strong id="total-income" class="money">—</strong><small>Fixa + variável + bônus</small></article>
+        <article class="summary-card expense-card"><div class="card-heading"><span class="card-icon">↘</span><span>Despesas fixas</span></div><strong id="fixed-expenses" class="money">—</strong><small>Contas e compromissos recorrentes</small></article>
+        <article class="summary-card variable-expense-card"><div class="card-heading"><span class="card-icon">↘</span><span>Despesas variáveis</span></div><strong id="variable-expenses" class="money">—</strong><small>Gastos do dia a dia</small></article>
+        <article class="summary-card total-expense-card"><div class="card-heading"><span class="card-icon">＝</span><span>Total de despesas</span></div><strong id="total-expenses" class="money">—</strong><small>Despesas fixas + variáveis</small></article>
+        <article class="summary-card variable-card"><div class="card-heading"><span class="card-icon">✳</span><span>Variável + bônus</span></div><strong id="variable-bonus" class="money">—</strong><small id="variable-detail">Renda variável e bônus</small></article>
+        <article class="summary-card investment-card"><div class="card-heading"><span class="card-icon">◈</span><span>Aportes no mês</span></div><strong id="contributions" class="money">—</strong><small>Principal investido · não é despesa</small></article>
+        <article class="summary-card investment-card"><div class="card-heading"><span class="card-icon">◈</span><span>Investido acumulado</span></div><strong id="all-contributions" class="money">—</strong><small>Soma dos aportes cadastrados</small></article>
+        <article class="summary-card earnings-card"><div class="card-heading"><span class="card-icon">✧</span><span>Rendimentos no mês</span></div><strong id="earnings" class="money">—</strong><small>Valores informados manualmente</small></article>
+        <article class="summary-card return-card"><div class="card-heading"><span class="card-icon">％</span><span>Rendimento / aportes</span></div><strong id="return-ratio" class="money">—</strong><small>Acumulado · simples, não anualizado</small></article>
+        <article class="summary-card balance-card"><div class="card-heading"><span class="card-icon">＝</span><span>Saldo do mês</span></div><strong id="balance" class="money">—</strong><small>Entradas + rendimentos − despesas · sem aportes</small></article>
+      </section>
+
+      <section class="charts-section" aria-label="Gráficos financeiros">
+        <div class="section-header"><div><p class="eyebrow">VISÃO EM GRÁFICOS</p><h2>Seus gráficos</h2></div><span id="chart-month-label" class="result-count"></span></div>
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-heading-row">
+              <div class="chart-card-heading"><h3 id="breakdown-title">Despesas por categoria</h3><p id="breakdown-subtitle">Distribuição no mês selecionado</p></div>
+              <label class="chart-type-picker"><span class="sr-only">Tipo de movimentação</span><select id="distribution-kind">
+                <option value="expenses_by_category">Despesas</option><option value="income_by_classification">Entradas</option><option value="investments_by_movement">Investimentos</option>
+              </select></label>
+            </div>
+            <div id="distribution-content" class="donut-layout" hidden><div id="distribution-chart" class="donut-wrap"></div><ul id="distribution-legend" class="chart-legend"></ul></div>
+            <p id="distribution-empty" class="chart-empty">Ainda não há despesas neste mês. Cadastre uma para ver a distribuição.</p>
+          </article>
+          <article class="chart-card">
+            <div class="chart-card-heading"><h3>Visão geral mensal</h3><p>Últimos seis meses · investimentos = aportes</p></div>
+            <div id="trend-chart" class="monthly-chart"></div>
+            <ul class="chart-key" aria-label="Legenda do gráfico mensal"><li><i class="key-income"></i>Entradas</li><li><i class="key-expense"></i>Despesas</li><li><i class="key-investment"></i>Aportes</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="transactions-section">
+        <div class="section-header">
+          <div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Transações</h2></div>
+          <a id="export-csv" class="button button-secondary" href="/api/export.csv"><span aria-hidden="true">↓</span> Exportar CSV</a>
+        </div>
+        <div class="filters" aria-label="Filtros de transação">
+          <label class="filter-field"><span class="sr-only">Buscar descrição</span><span aria-hidden="true">⌕</span><input id="search-filter" type="search" placeholder="Buscar transação"></label>
+          <label class="filter-field"><span class="sr-only">Filtrar por tipo</span><select id="type-filter"><option value="">Todos os tipos</option><option value="entrada">Entrada</option><option value="despesa">Despesa</option><option value="investimento">Investimento</option></select></label>
+          <label class="filter-field"><span class="sr-only">Filtrar por classificação</span><select id="classification-filter"><option value="">Fixa e variável</option><option value="fixa">Fixa</option><option value="variável">Variável</option><option value="bônus">Bônus</option><option value="aporte">Aporte</option><option value="rendimento">Rendimento</option></select></label>
+          <span id="transaction-count" class="result-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Transação</th><th>Tipo</th><th>Classificação</th><th>Data</th><th class="amount-column">Valor</th><th><span class="sr-only">Ações</span></th></tr></thead>
+            <tbody id="transaction-list"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-illustration" aria-hidden="true">✦</span><strong id="empty-title">Tudo começa com um registro.</strong>
+            <p id="empty-description">Adicione sua primeira transação para acompanhar seu dinheiro por aqui.</p>
+            <button class="button button-secondary" id="empty-add" type="button">Adicionar transação</button>
+          </div>
+        </div>
+      </section>
+      <footer class="page-footer">Cada registro ajuda a contar uma história mais clara sobre seu dinheiro.</footer>
+    </main>
+  </div>
+
+  <dialog id="transaction-dialog" class="transaction-dialog">
+    <form id="transaction-form">
+      <div class="dialog-header"><div><p class="eyebrow">REGISTRO FINANCEIRO</p><h2 id="dialog-title">Nova transação</h2></div><button id="close-dialog" class="icon-button close-button" type="button" aria-label="Fechar">×</button></div>
+      <input id="transaction-id" type="hidden">
+      <fieldset class="kind-selector">
+        <legend>O que você vai registrar?</legend>
+        <div class="segmented-control kind-choice-control">
+          <label><input type="radio" name="transaction-type" value="entrada" checked><span>↗ Entrada</span></label>
+          <label><input type="radio" name="transaction-type" value="despesa"><span>↘ Despesa</span></label>
+          <label><input type="radio" name="transaction-type" value="investimento"><span>◈ Investimento</span></label>
+        </div>
+      </fieldset>
+      <label class="form-field">Descrição<input id="form-description" maxlength="160" placeholder="Ex.: Salário, aluguel, mercado" required></label>
+      <div class="form-row"><label class="form-field">Valor (R$)<input id="form-amount" inputmode="decimal" placeholder="0,00" required></label><label class="form-field">Data<input id="form-date" type="date" required></label></div>
+      <fieldset id="classification-field" class="kind-selector form-field">
+        <legend>Classificação</legend>
+        <div class="segmented-control">
+          <label><input type="radio" name="classification" value="fixa"><span>Fixa</span></label>
+          <label><input type="radio" name="classification" value="variável" checked><span>Variável</span></label>
+        </div>
+      </fieldset>
+      <label id="category-field" class="form-field" hidden>Categoria da despesa<input id="form-category" list="category-options" maxlength="80" placeholder="Escolha ou digite uma categoria"></label>
+      <datalist id="category-options"><option value="Moradia"><option value="Alimentação"><option value="Transporte"><option value="Saúde"><option value="Educação"><option value="Lazer"><option value="Compras"><option value="Contas e serviços"><option value="Outros"></datalist>
+      <label id="bonus-field" class="checkbox-field"><input id="form-bonus" type="checkbox"><span>Marcar como bônus</span></label>
+      <fieldset id="movement-field" class="kind-selector form-field" hidden>
+        <legend>Movimento do investimento</legend>
+        <div class="segmented-control">
+          <label><input type="radio" name="movement" value="aporte" checked><span>Aporte</span></label>
+          <label><input type="radio" name="movement" value="rendimento"><span>Rendimento</span></label>
+        </div>
+        <small class="field-help">Aporte soma ao principal; rendimento é lançado manualmente. Nenhum retorno é estimado.</small>
+      </fieldset>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-secondary" id="cancel-dialog" type="button">Cancelar</button><button id="save-transaction" class="button button-primary" type="submit">Salvar entrada</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
