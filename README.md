@@ -1,4 +1,4 @@
-# FinanceXS
+# Financexs
 
 Aplicativo local e privado de finanças pessoais, com servidor HTTP da biblioteca padrão do Python, SQLite e interface em HTML, CSS e JavaScript sem bibliotecas de gráficos.
 
